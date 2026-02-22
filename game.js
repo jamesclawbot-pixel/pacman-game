@@ -1,6 +1,15 @@
 
+console.log('game.js loaded and executing!');
+
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+
+if (!ctx) {
+    console.error('Failed to get 2D rendering context for canvas!');
+} else {
+    console.log('Canvas context obtained successfully!');
+}
+
 const scoreDisplay = document.getElementById('score');
 const livesDisplay = document.getElementById('lives');
 const messageDisplay = document.getElementById('message');
@@ -74,6 +83,7 @@ function drawCircle(x, y, radius, color) {
 }
 
 function drawPacman() {
+    console.log(`Drawing Pacman at (${pacman.x}, ${pacman.y})`);
     ctx.fillStyle = pacman.color;
     ctx.beginPath();
     let mouthAngle = Math.PI / 8 * pacman.mouthOpen;
@@ -83,6 +93,7 @@ function drawPacman() {
 }
 
 function drawGhost(ghost) {
+    console.log(`Drawing ghost (${ghost.color}) at (${ghost.x}, ${ghost.y})`);
     ctx.fillStyle = ghost.scared ? 'blue' : ghost.color;
     ctx.beginPath();
     ctx.arc(ghost.x, ghost.y, pacman.radius, Math.PI, Math.PI * 2); // Body top
@@ -330,6 +341,7 @@ function updateGhosts() {
 }
 
 function gameLoop() {
+    console.log('gameLoop executing!');
     ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear canvas
     drawMaze();
     drawPacman();
