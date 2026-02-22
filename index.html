@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+        }
+        .game-container {
+            text-align: center;
+        }
+        h1 {
+            color: #ff0;
+            margin-bottom: 10px;
+            font-size: 2rem;
+            text-shadow: 2px 2px 4px #ff0000;
+        }
+        canvas {
+            border: 4px solid #00f;
+            background: #000;
+            display: block;
+            margin: 0 auto;
+        }
+        .score-display {
+            color: #fff;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+        .controls {
+            color: #888;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .game-over {
+            color: #f00;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        .winner {
+            color: #0f0;
+            font-size: 1.5rem;
+            margin-top: 10px;
+        }
+        button {
+            background: #ff0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #ff6600;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>PAC-MAN</h1>
+        <div class="score-display">Score: <span id="score">0</span> | Lives: <span id="lives">3</span></div>
+        <canvas id="gameCanvas" width="570" height="630"></canvas>
+        <div class="controls">Use Arrow Keys to Move | Eat all dots to win!</div>
+        <div id="message"></div>
+        <button id="restartBtn" style="display:none;" onclick="location.reload()">Restart Game</button>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
